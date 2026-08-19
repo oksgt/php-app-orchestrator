@@ -1,0 +1,69 @@
+{
+  "name": "php-app-orchestrator",
+  "version": "1.0.0",
+  "description": "Desktop Application for Running Multiple PHP & Laravel Applications with Dynamic PHP & Port Management",
+  "main": "dist-electron/main/index.js",
+  "author": "PHP App Orchestrator",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "build:electron": "tsc -p tsconfig.electron.json",
+    "build:all": "npm run build && npm run build:electron",
+    "build:win": "npm run build:all && electron-builder --win --x64 -c.win.signAndEditExecutable=false",
+    "build:dir": "npm run build:all && electron-builder --win dir --x64 -c.win.signAndEditExecutable=false",
+    "start": "electron .",
+    "typecheck": "tsc -b"
+  },
+  "dependencies": {
+    "@types/localtunnel": "^2.0.4",
+    "@types/qrcode": "^1.5.6",
+    "adm-zip": "^0.5.16",
+    "ansi-to-html": "^0.7.2",
+    "clsx": "^2.1.1",
+    "localtunnel": "^2.0.2",
+    "lucide-react": "^1.16.0",
+    "node-fetch": "^3.3.2",
+    "qrcode": "^1.5.4",
+    "semver": "^7.7.1",
+    "tailwind-merge": "^3.0.2",
+    "tree-kill": "^1.2.2"
+  },
+  "devDependencies": {
+    "@types/adm-zip": "^0.5.7",
+    "@types/node": "^22.13.10",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "@types/semver": "^7.5.8",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "electron": "^34.3.0",
+    "electron-builder": "^25.1.8",
+    "postcss": "^8.5.3",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.3",
+    "vite": "^6.2.0",
+    "vite-plugin-electron": "^0.29.0",
+    "vite-plugin-electron-renderer": "^0.14.6"
+  },
+  "build": {
+    "appId": "com.phpapporchestrator.app",
+    "productName": "PHP App Orchestrator",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "dir"
+      ],
+      "signAndEditExecutable": false
+    }
+  }
+}
